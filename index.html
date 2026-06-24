@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مقيّم الأفكار — أداة ذكية لتقييم أفكار مشاريعك وتحليلها عبر خمسة معايير أساسية">
+  <title>مقيّم الأفكار</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ─── Header ─── -->
+    <header class="header">
+      <span class="header__icon">💡</span>
+      <h1 class="header__title">مقيّم الأفكار</h1>
+      <p class="header__subtitle">اكتب فكرتك وسنقيّمها لك عبر خمسة معايير أساسية</p>
+    </header>
+
+    <!-- ─── Input Card ─── -->
+    <section class="card input-section">
+      <label for="ideaInput" class="input-section__label">✏️ صِف فكرتك بالتفصيل</label>
+      <div class="textarea-wrapper">
+        <textarea
+          id="ideaInput"
+          class="idea-input"
+          placeholder="مثال: تطبيق يربط المزارعين المحليين مباشرة بالمستهلكين لبيع المنتجات الطازجة بأسعار عادلة، مع خدمة توصيل سريعة ونظام تقييم للجودة..."
+          maxlength="2000"
+        ></textarea>
+        <span class="char-count" id="charCount">0 / 2000</span>
+      </div>
+      <button id="evaluateBtn" class="evaluate-btn">
+        <span class="btn-icon">⚡</span>
+        <span class="btn-text">قيّم فكرتي</span>
+        <span class="spinner"></span>
+      </button>
+    </section>
+
+    <!-- ─── Results ─── -->
+    <section id="resultsSection" class="results-section">
+
+      <!-- Score Cards -->
+      <div class="card">
+        <h2 class="section-title">📈 نتائج التقييم</h2>
+        <div id="scoresGrid" class="scores-grid"></div>
+
+        <!-- Overall -->
+        <div class="overall-section">
+          <div class="overall-section__label">التقييم العام</div>
+          <div id="overallValue" class="overall-section__score">
+            <span class="score-num">0</span><span> / 100</span>
+          </div>
+          <div id="overallVerdict" class="overall-section__verdict"></div>
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="card">
+        <h2 class="section-title">🎯 نصائح لتحسين فكرتك</h2>
+        <ul id="tipsList" class="tips-list"></ul>
+      </div>
+
+    </section>
+
+    <!-- ─── History ─── -->
+    <section id="historySection" class="history-section card">
+      <div class="history-header">
+        <h2 class="section-title" style="margin-bottom:0">📋 سجل التقييمات</h2>
+        <button id="clearHistory" class="clear-btn">مسح السجل</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <!-- ─── Footer ─── -->
+    <footer class="footer">
+      مقيّم الأفكار &copy; <span id="copyrightYear">٢٠٢٦</span> — أداة تحفيزية لتقييم الأفكار بشكل مبدئي
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
